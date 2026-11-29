@@ -1,8 +1,8 @@
 {
- "updated": 1795923889210,
+ "updated": 1795955963614,
  "error": null,
  "source": "Binance",
- "price": 3651.05,
+ "price": 3648.46,
  "strategy": "4-hour breakout",
  "riskPercent": 1,
  "account": {
@@ -23,7 +23,20 @@
   "net": 0,
   "lastTrades": []
  },
- "news": [],
+ "news": [
+  {
+   "title": "Average Hourly Earnings m/m",
+   "t": 1796391000000
+  },
+  {
+   "title": "Non-Farm Employment Change",
+   "t": 1796391000000
+  },
+  {
+   "title": "Unemployment Rate",
+   "t": 1796391000000
+  }
+ ],
  "log": [
   {
    "t": 1795620837616,
