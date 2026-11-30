@@ -2,7 +2,8 @@
   "strategy": "4-hour breakout",
   "startBalance": 10000,
   "riskPercent": 1,
-  "spread": 0.40,
+  "spread": 0.4,
   "newsPauseMinutes": 30,
-  "enterWithinMinutes": 120
+  "enterWithinMinutes": 120,
+  "resume": ""
 }

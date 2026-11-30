@@ -79,21 +79,38 @@ async function main(){
       }
     }
   }
+  // Safety rules: when one trips, the bot stops opening new trades (an open trade is still managed to its stop)
+  // until Claude reviews it and bumps "resume" in config.json.
+  function safety(){
+    if (st.paused && cfg.resume && cfg.resume !== st.resumedWith){ st.resumedWith = cfg.resume; log('Resumed after review: ' + st.paused + '.', 't'); st.paused = null; st.peak = st.balance; st.driftChecked = st.history.length; st.resetAt = st.history.length; }
+    if (st.paused) return;
+    const H = st.history, peak = Math.max(st.peak || st.start, st.balance); st.peak = peak;
+    let streak = 0; for (const x of H.slice(0, H.length - (st.resetAt || 0))){ if (x.pl < 0) streak++; else break; }   // only trades since the last review count
+    const why = (peak - st.balance)/peak >= 0.20 ? 'the account fell 20% from its peak'
+      : streak >= 12 ? '12 losing trades in a row'
+      : (H.length >= 30 && H.length - (st.driftChecked || 0) >= 30 && livePF(H) < 0.8) ? 'live results are well below the tests (profit factor ' + livePF(H).toFixed(2) + ')' : null;
+    if (H.length >= 30 && H.length - (st.driftChecked || 0) >= 30) st.driftChecked = H.length;
+    if (why){ st.paused = why; st.pausedAt = now; log('PAUSED: ' + why + '. No new trades until reviewed.', 'e'); }
+  }
   function closeTrade(exit, why, t){
     const p = st.pos, pl = p.dir*(exit - p.entry)*p.lots*CS;
     st.balance += pl;
     st.history.unshift({ open: p.time, t, dir: p.dir, lots: p.lots, entry: p.entry, exit, pl, r: p.dir*(exit - p.entry)/p.risk, why });
-    st.history = st.history.slice(0, 500); st.pos = null;
+    st.history = st.history.slice(0, 500); st.pos = null; st.peak = Math.max(st.peak || st.start, st.balance);
     log('Trade closed at ' + exit.toFixed(2) + ' (' + why + '): ' + (pl >= 0 ? 'profit ' : 'loss ') + Math.abs(pl).toFixed(2) + ' USD.', pl < 0 ? 'e' : 't');
   }
 
   // 2. a new 4-hour breakout
   const news = await newsNow(cfg.newsPauseMinutes || 30);
-  if (bo && bo.dir && bo.lastEnd > (st.lastSignalEnd || 0)){
+  safety();
+  const raw = bo ? (bo.rawDir !== undefined ? bo.rawDir : bo.dir) : 0;
+  if (bo && raw && bo.lastEnd > (st.lastSignalEnd || 0)){
     st.lastSignalEnd = bo.lastEnd;
-    const side = bo.dir > 0 ? 'BUY' : 'SELL', skip = w => log(side + ' breakout skipped: ' + w);
+    const side = raw > 0 ? 'BUY' : 'SELL', skip = w => log(side + ' breakout skipped: ' + w);
     const risk = 2*bo.atr, lots = E.lotSize(st.balance, cfg.riskPercent || 1, risk, SPEC);
-    if (now - bo.lastEnd > (cfg.enterWithinMinutes || 120)*MIN) skip('the bot ran too long after the 4-hour close.');
+    if (bo.friday) skip('Friday-evening rule, no new trades before the weekend.');
+    else if (now - bo.lastEnd > (cfg.enterWithinMinutes || 120)*MIN){ st.missedSignals = (st.missedSignals || 0) + 1; skip('the bot ran too long after the 4-hour close.'); }
+    else if (st.paused) skip('the bot is paused by a safety rule (' + st.paused + ').');
     else if (!open) skip('the gold market is closed.');
     else if (st.pos) skip('a trade is already open.');
     else if (news.hit) skip('news pause for ' + news.hit.title + '.');
@@ -105,10 +122,13 @@ async function main(){
     }
   }
 
+  safety();
   st.lastRun = now; st.lastError = null; st.source = feed.src;
   fs.writeFileSync(stateFile, JSON.stringify(st, null, 1));
   writeStatus(E, st, bo, price, news, cfg);
 }
+
+function livePF(H){ let g = 0, l = 0; for (const x of H){ if (x.pl > 0) g += x.pl; else l -= x.pl; } return l ? g/l : (g ? 99 : 0); }
 
 // A small summary the phone app reads.
 function writeStatus(E, st, bo, price, news, cfg){
@@ -120,6 +140,11 @@ function writeStatus(E, st, bo, price, news, cfg){
     position: p ? { dir: p.dir, lots: p.lots, entry: p.entry, stop: p.sl, opened: p.time } : null,
     levels: bo ? { buyAbove: bo.nextHi, sellBelow: bo.nextLo, nextClose: bo.lastEnd + 4*H1, atr: bo.atr } : null,
     record: { trades: H.length, wins, net, lastTrades: H.slice(0, 30) },
+    safety: (() => { const peak = Math.max(st.peak || st.start, st.balance); let streak = 0; for (const x of H){ if (x.pl < 0) streak++; else break; }
+      streak = 0; for (const x of H.slice(0, H.length - (st.resetAt || 0))){ if (x.pl < 0) streak++; else break; }
+      return { paused: st.paused || null, pausedAt: st.pausedAt || null, peak, drawdownPct: 100*(peak - st.balance)/peak, losingStreak: streak,
+        livePF: H.length ? livePF(H) : null, testedPF: 1.24, missedSignals: st.missedSignals || 0 }; })(),
+    week: (() => { const wk = H.filter(x => x.t > (st.lastRun || 0) - 7*86400000); return { trades: wk.length, wins: wk.filter(x => x.pl > 0).length, net: wk.reduce((a, x) => a + x.pl, 0) }; })(),
     news: news ? news.next : [], log: st.log.slice(0, 40)
   };
   fs.writeFileSync(path.join(DATA, 'status.json'), JSON.stringify(status, null, 1));
@@ -138,6 +163,7 @@ function printSummary(){
   console.log('Open trade: ' + (p ? (p.dir > 0 ? 'BUY ' : 'SELL ') + p.lots + ' lots at ' + n(p.entry) + ', stop ' + n(p.stop) : 'none'));
   console.log('Practice account: balance ' + n(s.account.balance) + ' USD, equity ' + n(s.account.equity) + ' USD (started at ' + n(s.account.start) + ')');
   console.log('Closed trades: ' + s.record.trades + ', wins ' + s.record.wins + ', net ' + n(s.record.net) + ' USD');
+  if (s.safety) console.log('Safety: ' + (s.safety.paused ? 'PAUSED, ' + s.safety.paused : 'running') + '; ' + n(s.safety.drawdownPct) + '% below peak; ' + s.safety.losingStreak + ' losses in a row; missed signals ' + s.safety.missedSignals);
   if (s.news && s.news.length) console.log('Next big USD news: ' + s.news[0].title + ', ' + ist(s.news[0].t));
 }
 

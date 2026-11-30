@@ -174,6 +174,9 @@ function runTrail(m, entries, spread){
 // Multi-hour breakout (trend following): a bar closes beyond the highest high or lowest low of the previous 20 bars.
 // Stop 2 ATR away, then trailed to the opposite extreme of the last 10 bars. No fixed target: winners run.
 // Weekend candles are dropped so a 24/7 gold token behaves like XAUUSD.
+// Friday rule: no new trades from 16:00 UTC (9:30 pm IST) on Friday, so no fresh position is carried into the weekend gap.
+function friLate(tEnd){ const d = new Date(tEnd); return d.getUTCDay() === 5 && d.getUTCHours() >= 16; }
+
 function breakoutTF(m0, tf, o){ o = o || {}; const N = 20, stopK = o.stopK || 2, trailN = o.trailN || 10;
   const m = m0.filter(b => marketOpen(b.t)), b = aggregate(m, tf), A = atr(b, 14), of = new Array(m.length), last = [], entries = []; let k = 0;
   for (let j = 0; j < m.length; j++){ while (b[k].t + tf <= m[j].t) k++; of[j] = k; }
@@ -182,6 +185,7 @@ function breakoutTF(m0, tf, o){ o = o || {}; const N = 20, stopK = o.stopK || 2,
     const i = last[q]; if (i === undefined) continue;
     let hh = -Infinity, ll = Infinity; for (let z = q-N; z < q; z++){ hh = Math.max(hh, b[z].h); ll = Math.min(ll, b[z].l); }
     const d = b[q].c > hh ? 1 : b[q].c < ll ? -1 : 0; if (!d) continue;
+    if (o.friday !== false && friLate(b[q].t + tf)) continue;
     const a = A[q];
     entries.push({ i, dir: d, stop: en => en - d*stopK*a, target: null,
       trail: j => { const kk = of[j]; if (kk - trailN < 0) return null; let x = d > 0 ? Infinity : -Infinity;
@@ -199,7 +203,8 @@ function bo4hState(h){
   const n = b.length; if (n < 32) return null;
   const A = atr(b, 14), q = n-1, ext = (from, to, f) => { let x = f === 'h' ? -Infinity : Infinity; for (let z = from; z < to; z++) x = f === 'h' ? Math.max(x, b[z].h) : Math.min(x, b[z].l); return x; };
   const hh = ext(q-20, q, 'h'), ll = ext(q-20, q, 'l');
-  return { lastEnd: b[q].t + 4*H1, dir: b[q].c > hh ? 1 : b[q].c < ll ? -1 : 0, atr: A[q],
+  const raw = b[q].c > hh ? 1 : b[q].c < ll ? -1 : 0, fri = raw !== 0 && friLate(b[q].t + 4*H1);
+  return { lastEnd: b[q].t + 4*H1, dir: fri ? 0 : raw, rawDir: raw, friday: fri, atr: A[q],
     nextHi: ext(n-20, n, 'h'), nextLo: ext(n-20, n, 'l'), trailLong: ext(n-10, n, 'l'), trailShort: ext(n-10, n, 'h') };
 }
 
@@ -281,4 +286,4 @@ function lotSize(balance, riskPct, riskPrice, spec){
   if (lots < mn) return 0; if (lots > mx) lots = mx;
   return Math.round(lots*1000)/1000; }
 // ENGINE-END
-module.exports = { bo4hState, breakoutTF, lotSize, marketOpen, summarize, aggregate };
+module.exports = { bo4hState, breakoutTF, lotSize, marketOpen, summarize, aggregate, friLate };
