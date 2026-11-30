@@ -3,15 +3,20 @@
  "balance": 10000,
  "pos": null,
  "history": [],
- "lastSignalEnd": 1795608000000,
+ "lastSignalEnd": 1795996800000,
  "log": [
+  {
+   "t": 1796005392749,
+   "m": "BUY breakout skipped: the bot ran too long after the 4-hour close.",
+   "k": ""
+  },
   {
    "t": 1795620837616,
    "m": "SELL breakout skipped: the bot ran too long after the 4-hour close.",
    "k": ""
   }
  ],
- "lastRun": 1795985673624,
+ "lastRun": 1796005392749,
  "lastError": null,
  "source": "Binance"
 }
