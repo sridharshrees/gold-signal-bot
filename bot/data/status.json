@@ -1,8 +1,8 @@
 {
- "updated": 1796375063944,
+ "updated": 1796406910964,
  "error": null,
  "source": "Binance",
- "price": 3624.67,
+ "price": 3741.98,
  "strategy": "4-hour breakout",
  "riskPercent": 1,
  "account": {
@@ -14,8 +14,8 @@
  "levels": {
   "buyAbove": 3768,
   "sellBelow": 3568.64,
-  "nextClose": 1796385600000,
-  "atr": 44.13439880280112
+  "nextClose": 1796414400000,
+  "atr": 48.75731325343566
  },
  "record": {
   "trades": 0,
@@ -38,20 +38,7 @@
   "wins": 0,
   "net": 0
  },
- "news": [
-  {
-   "title": "Average Hourly Earnings m/m",
-   "t": 1796391000000
-  },
-  {
-   "title": "Non-Farm Employment Change",
-   "t": 1796391000000
-  },
-  {
-   "title": "Unemployment Rate",
-   "t": 1796391000000
-  }
- ],
+ "news": [],
  "log": [
   {
    "t": 1796005392749,
