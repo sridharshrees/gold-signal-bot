@@ -1,8 +1,8 @@
 {
- "updated": 1796529487660,
+ "updated": 1796561534505,
  "error": null,
  "source": "Binance",
- "price": 3755.19,
+ "price": 3759.6,
  "strategy": "4-hour breakout",
  "riskPercent": 1,
  "account": {
@@ -15,7 +15,7 @@
   "buyAbove": 3779,
   "sellBelow": 3568.64,
   "nextClose": 1796428800000,
-  "atr": 49.969648021047405
+  "atr": 49.96964717725245
  },
  "record": {
   "trades": 0,
@@ -38,7 +38,28 @@
   "wins": 0,
   "net": 0
  },
- "news": [],
+ "news": [
+  {
+   "title": "Federal Funds Rate",
+   "t": 1796842800000
+  },
+  {
+   "title": "FOMC Economic Projections",
+   "t": 1796842800000
+  },
+  {
+   "title": "FOMC Statement",
+   "t": 1796842800000
+  },
+  {
+   "title": "FOMC Press Conference",
+   "t": 1796844600000
+  },
+  {
+   "title": "Core CPI m/m",
+   "t": 1796909400000
+  }
+ ],
  "log": [
   {
    "t": 1796005392749,
