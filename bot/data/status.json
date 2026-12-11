@@ -1,21 +1,27 @@
 {
- "updated": 1796899765409,
+ "updated": 1796961760436,
  "error": null,
  "source": "Binance",
- "price": 3752.1,
+ "price": 3630.47,
  "strategy": "4-hour breakout",
  "riskPercent": 1,
  "account": {
   "start": 10000,
   "balance": 10000,
-  "equity": 10000
+  "equity": 9999.6
  },
- "position": null,
+ "position": {
+  "dir": -1,
+  "lots": 0.01,
+  "entry": 3630.27,
+  "stop": 3726.8464439063,
+  "opened": 1796961760436
+ },
  "levels": {
   "buyAbove": 3828.55,
-  "sellBelow": 3697.05,
-  "nextClose": 1796904000000,
-  "atr": 45.680414887067464
+  "sellBelow": 3628.93,
+  "nextClose": 1796976000000,
+  "atr": 48.28822195315007
  },
  "record": {
   "trades": 0,
@@ -38,25 +44,13 @@
   "wins": 0,
   "net": 0
  },
- "news": [
-  {
-   "title": "Core CPI m/m",
-   "t": 1796909400000
-  },
-  {
-   "title": "Core CPI y/y",
-   "t": 1796909400000
-  },
-  {
-   "title": "CPI m/m",
-   "t": 1796909400000
-  },
-  {
-   "title": "CPI y/y",
-   "t": 1796909400000
-  }
- ],
+ "news": [],
  "log": [
+  {
+   "t": 1796961760436,
+   "m": "SELL 0.01 lots at 3630.27, stop 3726.85, trailing, no fixed target.",
+   "k": "t"
+  },
   {
    "t": 1796610667903,
    "m": "BUY breakout skipped: the bot ran too long after the 4-hour close.",

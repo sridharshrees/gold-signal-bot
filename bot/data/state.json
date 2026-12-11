@@ -1,10 +1,24 @@
 {
  "start": 10000,
  "balance": 10000,
- "pos": null,
+ "pos": {
+  "dir": -1,
+  "lots": 0.01,
+  "entry": 3630.27,
+  "sl": 3726.8464439063,
+  "risk": 96.57644390630014,
+  "time": 1796961760436,
+  "checkFrom": 1796961600000,
+  "signalEnd": 1796961600000
+ },
  "history": [],
- "lastSignalEnd": 1796601600000,
+ "lastSignalEnd": 1796961600000,
  "log": [
+  {
+   "t": 1796961760436,
+   "m": "SELL 0.01 lots at 3630.27, stop 3726.85, trailing, no fixed target.",
+   "k": "t"
+  },
   {
    "t": 1796610667903,
    "m": "BUY breakout skipped: the bot ran too long after the 4-hour close.",
@@ -21,7 +35,7 @@
    "k": ""
   }
  ],
- "lastRun": 1796899765409,
+ "lastRun": 1796961760436,
  "lastError": null,
  "source": "Binance",
  "peak": 10000,
