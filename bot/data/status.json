@@ -1,14 +1,14 @@
 {
- "updated": 1797129101962,
+ "updated": 1797179537107,
  "error": null,
  "source": "Binance",
- "price": 3707.95,
+ "price": 3707.3,
  "strategy": "4-hour breakout",
  "riskPercent": 1,
  "account": {
   "start": 10000,
   "balance": 10000,
-  "equity": 9922.12
+  "equity": 9922.77
  },
  "position": {
   "dir": -1,
@@ -21,7 +21,7 @@
   "buyAbove": 3828.55,
   "sellBelow": 3627.27,
   "nextClose": 1797033600000,
-  "atr": 47.463261017803795
+  "atr": 47.46326738542807
  },
  "record": {
   "trades": 0,
@@ -44,7 +44,24 @@
   "wins": 0,
   "net": 0
  },
- "news": [],
+ "news": [
+  {
+   "title": "Core PPI m/m",
+   "t": 1797341400000
+  },
+  {
+   "title": "PPI m/m",
+   "t": 1797341400000
+  },
+  {
+   "title": "Core Retail Sales m/m",
+   "t": 1797427800000
+  },
+  {
+   "title": "Retail Sales m/m",
+   "t": 1797427800000
+  }
+ ],
  "log": [
   {
    "t": 1796961760436,
