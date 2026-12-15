@@ -5,15 +5,20 @@
   "dir": -1,
   "lots": 0.01,
   "entry": 3630.27,
-  "sl": 3725.76,
+  "sl": 3711.11,
   "risk": 96.57644390630014,
   "time": 1796961760436,
-  "checkFrom": 1797300000000,
+  "checkFrom": 1797372000000,
   "signalEnd": 1796961600000
  },
  "history": [],
  "lastSignalEnd": 1796961600000,
  "log": [
+  {
+   "t": 1797373864477,
+   "m": "Trailing stop moved from 3725.76 to 3711.11.",
+   "k": "t"
+  },
   {
    "t": 1797302987629,
    "m": "Trailing stop moved from 3726.85 to 3725.76.",
@@ -40,7 +45,7 @@
    "k": ""
   }
  ],
- "lastRun": 1797302987629,
+ "lastRun": 1797373864477,
  "lastError": null,
  "source": "Binance",
  "peak": 10000,

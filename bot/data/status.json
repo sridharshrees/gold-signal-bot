@@ -1,27 +1,27 @@
 {
- "updated": 1797302987629,
+ "updated": 1797373864477,
  "error": null,
  "source": "Binance",
- "price": 3675.72,
+ "price": 3689.71,
  "strategy": "4-hour breakout",
  "riskPercent": 1,
  "account": {
   "start": 10000,
   "balance": 10000,
-  "equity": 9954.35
+  "equity": 9940.36
  },
  "position": {
   "dir": -1,
   "lots": 0.01,
   "entry": 3630.27,
-  "stop": 3725.76,
+  "stop": 3711.11,
   "opened": 1796961760436
  },
  "levels": {
-  "buyAbove": 3828.55,
+  "buyAbove": 3741.65,
   "sellBelow": 3627.27,
-  "nextClose": 1797307200000,
-  "atr": 37.74101788512154
+  "nextClose": 1797379200000,
+  "atr": 35.678305766911045
  },
  "record": {
   "trades": 0,
@@ -46,14 +46,6 @@
  },
  "news": [
   {
-   "title": "Core PPI m/m",
-   "t": 1797341400000
-  },
-  {
-   "title": "PPI m/m",
-   "t": 1797341400000
-  },
-  {
    "title": "Core Retail Sales m/m",
    "t": 1797427800000
   },
@@ -63,6 +55,11 @@
   }
  ],
  "log": [
+  {
+   "t": 1797373864477,
+   "m": "Trailing stop moved from 3725.76 to 3711.11.",
+   "k": "t"
+  },
   {
    "t": 1797302987629,
    "m": "Trailing stop moved from 3726.85 to 3725.76.",
