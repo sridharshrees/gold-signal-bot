@@ -8,7 +8,7 @@
   "sl": 3711.11,
   "risk": 96.57644390630014,
   "time": 1796961760436,
-  "checkFrom": 1797447600000,
+  "checkFrom": 1797469200000,
   "signalEnd": 1796961600000
  },
  "history": [],
@@ -50,7 +50,7 @@
    "k": ""
   }
  ],
- "lastRun": 1797450300362,
+ "lastRun": 1797469584788,
  "lastError": null,
  "source": "Binance",
  "peak": 10000,
