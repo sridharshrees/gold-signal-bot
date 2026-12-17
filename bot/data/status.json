@@ -1,51 +1,62 @@
 {
- "updated": 1797534669040,
+ "updated": 1797547668898,
  "error": null,
  "source": "Binance",
- "price": 3687.87,
+ "price": 3681.54,
  "strategy": "4-hour breakout",
  "riskPercent": 1,
  "account": {
   "start": 10000,
-  "balance": 10000,
-  "equity": 9942.2
+  "balance": 9942.28,
+  "equity": 9942.28
  },
- "position": {
-  "dir": -1,
-  "lots": 0.01,
-  "entry": 3630.27,
-  "stop": 3687.99,
-  "opened": 1796961760436
- },
+ "position": null,
  "levels": {
   "buyAbove": 3711.11,
   "sellBelow": 3600,
-  "nextClose": 1797537600000,
-  "atr": 31.214493782366333
+  "nextClose": 1797552000000,
+  "atr": 32.284169063003255
  },
  "record": {
-  "trades": 0,
+  "trades": 1,
   "wins": 0,
-  "net": 0,
-  "lastTrades": []
+  "net": -57.71999999999981,
+  "lastTrades": [
+   {
+    "open": 1796961760436,
+    "t": 1797537600000,
+    "dir": -1,
+    "lots": 0.01,
+    "entry": 3630.27,
+    "exit": 3687.99,
+    "pl": -57.71999999999981,
+    "r": -0.5976612687872477,
+    "why": "stop loss"
+   }
+  ]
  },
  "safety": {
   "paused": null,
   "pausedAt": null,
   "peak": 10000,
-  "drawdownPct": 0,
-  "losingStreak": 0,
-  "livePF": null,
+  "drawdownPct": 0.5771999999999935,
+  "losingStreak": 1,
+  "livePF": 0,
   "testedPF": 1.24,
   "missedSignals": 2
  },
  "week": {
-  "trades": 0,
+  "trades": 1,
   "wins": 0,
-  "net": 0
+  "net": -57.71999999999981
  },
  "news": [],
  "log": [
+  {
+   "t": 1797547668898,
+   "m": "Trade closed at 3687.99 (stop loss): loss 57.72 USD.",
+   "k": "e"
+  },
   {
    "t": 1797534669040,
    "m": "Trailing stop moved from 3707.53 to 3687.99.",
