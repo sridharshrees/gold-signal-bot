@@ -1,27 +1,27 @@
 {
- "updated": 1797491664252,
+ "updated": 1797517349877,
  "error": null,
  "source": "Binance",
- "price": 3664.56,
+ "price": 3656.2,
  "strategy": "4-hour breakout",
  "riskPercent": 1,
  "account": {
   "start": 10000,
   "balance": 10000,
-  "equity": 9965.51
+  "equity": 9973.87
  },
  "position": {
   "dir": -1,
   "lots": 0.01,
   "entry": 3630.27,
-  "stop": 3711.11,
+  "stop": 3707.53,
   "opened": 1796961760436
  },
  "levels": {
-  "buyAbove": 3725.76,
+  "buyAbove": 3711.11,
   "sellBelow": 3600,
-  "nextClose": 1797494400000,
-  "atr": 33.639143945270156
+  "nextClose": 1797523200000,
+  "atr": 30.81022070615134
  },
  "record": {
   "trades": 0,
@@ -46,6 +46,11 @@
  },
  "news": [],
  "log": [
+  {
+   "t": 1797517349877,
+   "m": "Trailing stop moved from 3711.11 to 3707.53.",
+   "k": "t"
+  },
   {
    "t": 1797450300362,
    "m": "SELL breakout skipped: the bot ran too long after the 4-hour close.",
