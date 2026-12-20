@@ -1,8 +1,8 @@
 {
- "updated": 1797731818072,
+ "updated": 1797751755418,
  "error": null,
  "source": "Binance",
- "price": 3636.65,
+ "price": 3631.3,
  "strategy": "4-hour breakout",
  "riskPercent": 1,
  "account": {
@@ -50,7 +50,16 @@
   "wins": 0,
   "net": -57.71999999999981
  },
- "news": [],
+ "news": [
+  {
+   "title": "Core PCE Price Index m/m",
+   "t": 1798032600000
+  },
+  {
+   "title": "Final GDP q/q",
+   "t": 1798032600000
+  }
+ ],
  "log": [
   {
    "t": 1797547668898,
