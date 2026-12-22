@@ -1,8 +1,8 @@
 {
- "updated": 1797889858858,
+ "updated": 1797908321635,
  "error": null,
  "source": "Binance",
- "price": 3598.54,
+ "price": 3592.88,
  "strategy": "4-hour breakout",
  "riskPercent": 1,
  "account": {
@@ -13,9 +13,9 @@
  "position": null,
  "levels": {
   "buyAbove": 3701.87,
-  "sellBelow": 3595.52,
-  "nextClose": 1797897600000,
-  "atr": 27.52815924522099
+  "sellBelow": 3591.71,
+  "nextClose": 1797912000000,
+  "atr": 26.985437498427615
  },
  "record": {
   "trades": 1,
@@ -50,16 +50,7 @@
   "wins": 0,
   "net": -57.71999999999981
  },
- "news": [
-  {
-   "title": "Core PCE Price Index m/m",
-   "t": 1798032600000
-  },
-  {
-   "title": "Final GDP q/q",
-   "t": 1798032600000
-  }
- ],
+ "news": [],
  "log": [
   {
    "t": 1797547668898,
