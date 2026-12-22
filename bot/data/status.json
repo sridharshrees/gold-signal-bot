@@ -1,21 +1,27 @@
 {
- "updated": 1797908321635,
+ "updated": 1797932955593,
  "error": null,
  "source": "Binance",
- "price": 3592.88,
+ "price": 3573.66,
  "strategy": "4-hour breakout",
  "riskPercent": 1,
  "account": {
   "start": 10000,
   "balance": 9942.28,
-  "equity": 9942.28
+  "equity": 9941.880000000001
  },
- "position": null,
+ "position": {
+  "dir": -1,
+  "lots": 0.01,
+  "entry": 3573.46,
+  "stop": 3626.3600746330985,
+  "opened": 1797932955593
+ },
  "levels": {
   "buyAbove": 3701.87,
-  "sellBelow": 3591.71,
-  "nextClose": 1797912000000,
-  "atr": 26.985437498427615
+  "sellBelow": 3575,
+  "nextClose": 1797940800000,
+  "atr": 26.450037316549277
  },
  "record": {
   "trades": 1,
@@ -50,8 +56,22 @@
   "wins": 0,
   "net": -57.71999999999981
  },
- "news": [],
+ "news": [
+  {
+   "title": "Core PCE Price Index m/m",
+   "t": 1798032600000
+  },
+  {
+   "title": "Final GDP q/q",
+   "t": 1798032600000
+  }
+ ],
  "log": [
+  {
+   "t": 1797932955593,
+   "m": "SELL 0.01 lots at 3573.46, stop 3626.36, trailing, no fixed target.",
+   "k": "t"
+  },
   {
    "t": 1797547668898,
    "m": "Trade closed at 3687.99 (stop loss): loss 57.72 USD.",

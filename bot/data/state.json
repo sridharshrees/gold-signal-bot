@@ -1,7 +1,16 @@
 {
  "start": 10000,
  "balance": 9942.28,
- "pos": null,
+ "pos": {
+  "dir": -1,
+  "lots": 0.01,
+  "entry": 3573.46,
+  "sl": 3626.3600746330985,
+  "risk": 52.900074633098555,
+  "time": 1797932955593,
+  "checkFrom": 1797930000000,
+  "signalEnd": 1797926400000
+ },
  "history": [
   {
    "open": 1796961760436,
@@ -15,8 +24,13 @@
    "why": "stop loss"
   }
  ],
- "lastSignalEnd": 1797436800000,
+ "lastSignalEnd": 1797926400000,
  "log": [
+  {
+   "t": 1797932955593,
+   "m": "SELL 0.01 lots at 3573.46, stop 3626.36, trailing, no fixed target.",
+   "k": "t"
+  },
   {
    "t": 1797547668898,
    "m": "Trade closed at 3687.99 (stop loss): loss 57.72 USD.",
@@ -68,7 +82,7 @@
    "k": ""
   }
  ],
- "lastRun": 1797908321635,
+ "lastRun": 1797932955593,
  "lastError": null,
  "source": "Binance",
  "peak": 10000,
