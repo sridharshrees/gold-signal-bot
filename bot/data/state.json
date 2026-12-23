@@ -5,10 +5,10 @@
   "dir": -1,
   "lots": 0.01,
   "entry": 3573.46,
-  "sl": 3626.3600746330985,
+  "sl": 3612.86,
   "risk": 52.900074633098555,
   "time": 1797932955593,
-  "checkFrom": 1797991200000,
+  "checkFrom": 1798012800000,
   "signalEnd": 1797926400000
  },
  "history": [
@@ -26,6 +26,11 @@
  ],
  "lastSignalEnd": 1797926400000,
  "log": [
+  {
+   "t": 1798016242702,
+   "m": "Trailing stop moved from 3626.36 to 3612.86.",
+   "k": "t"
+  },
   {
    "t": 1797932955593,
    "m": "SELL 0.01 lots at 3573.46, stop 3626.36, trailing, no fixed target.",
@@ -82,7 +87,7 @@
    "k": ""
   }
  ],
- "lastRun": 1797992643274,
+ "lastRun": 1798016242702,
  "lastError": null,
  "source": "Binance",
  "peak": 10000,

@@ -1,27 +1,27 @@
 {
- "updated": 1797992643274,
+ "updated": 1798016242702,
  "error": null,
  "source": "Binance",
- "price": 3591.42,
+ "price": 3592.83,
  "strategy": "4-hour breakout",
  "riskPercent": 1,
  "account": {
   "start": 10000,
   "balance": 9942.28,
-  "equity": 9924.12
+  "equity": 9922.710000000001
  },
  "position": {
   "dir": -1,
   "lots": 0.01,
   "entry": 3573.46,
-  "stop": 3626.3600746330985,
+  "stop": 3612.86,
   "opened": 1797932955593
  },
  "levels": {
-  "buyAbove": 3698.9,
+  "buyAbove": 3666.7,
   "sellBelow": 3555.16,
-  "nextClose": 1797998400000,
-  "atr": 26.93456646643291
+  "nextClose": 1798027200000,
+  "atr": 26.459500673248538
  },
  "record": {
   "trades": 1,
@@ -67,6 +67,11 @@
   }
  ],
  "log": [
+  {
+   "t": 1798016242702,
+   "m": "Trailing stop moved from 3626.36 to 3612.86.",
+   "k": "t"
+  },
   {
    "t": 1797932955593,
    "m": "SELL 0.01 lots at 3573.46, stop 3626.36, trailing, no fixed target.",
