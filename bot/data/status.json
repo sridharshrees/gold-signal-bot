@@ -1,27 +1,27 @@
 {
- "updated": 1798016242702,
+ "updated": 1798042429547,
  "error": null,
  "source": "Binance",
- "price": 3592.83,
+ "price": 3560.87,
  "strategy": "4-hour breakout",
  "riskPercent": 1,
  "account": {
   "start": 10000,
   "balance": 9942.28,
-  "equity": 9922.710000000001
+  "equity": 9954.670000000002
  },
  "position": {
   "dir": -1,
   "lots": 0.01,
   "entry": 3573.46,
-  "stop": 3612.86,
+  "stop": 3611.12,
   "opened": 1797932955593
  },
  "levels": {
   "buyAbove": 3666.7,
-  "sellBelow": 3555.16,
-  "nextClose": 1798027200000,
-  "atr": 26.459500673248538
+  "sellBelow": 3553.12,
+  "nextClose": 1798056000000,
+  "atr": 26.402841171425315
  },
  "record": {
   "trades": 1,
@@ -56,17 +56,13 @@
   "wins": 0,
   "net": -57.71999999999981
  },
- "news": [
-  {
-   "title": "Core PCE Price Index m/m",
-   "t": 1798032600000
-  },
-  {
-   "title": "Final GDP q/q",
-   "t": 1798032600000
-  }
- ],
+ "news": [],
  "log": [
+  {
+   "t": 1798042429547,
+   "m": "Trailing stop moved from 3612.86 to 3611.12.",
+   "k": "t"
+  },
   {
    "t": 1798016242702,
    "m": "Trailing stop moved from 3626.36 to 3612.86.",
