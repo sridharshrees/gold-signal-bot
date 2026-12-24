@@ -1,8 +1,8 @@
 {
- "updated": 1798076337785,
+ "updated": 1798098759808,
  "error": null,
  "source": "Binance",
- "price": 3594.31,
+ "price": 3633.21,
  "strategy": "4-hour breakout",
  "riskPercent": 1,
  "account": {
@@ -14,8 +14,8 @@
  "levels": {
   "buyAbove": 3666.7,
   "sellBelow": 3553.12,
-  "nextClose": 1798084800000,
-  "atr": 26.370968798534456
+  "nextClose": 1798099200000,
+  "atr": 26.523033367257167
  },
  "record": {
   "trades": 2,
