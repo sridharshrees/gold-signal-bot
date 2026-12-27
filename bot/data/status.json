@@ -1,8 +1,8 @@
 {
- "updated": 1798334986675,
+ "updated": 1798357050664,
  "error": null,
  "source": "Binance",
- "price": 3616.04,
+ "price": 3617.6,
  "strategy": "4-hour breakout",
  "riskPercent": 1,
  "account": {
@@ -61,7 +61,12 @@
   "wins": 0,
   "net": -33.63999999999987
  },
- "news": [],
+ "news": [
+  {
+   "title": "FOMC Meeting Minutes",
+   "t": 1798657200000
+  }
+ ],
  "log": [
   {
    "t": 1798076337785,
