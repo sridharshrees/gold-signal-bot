@@ -26,8 +26,13 @@
    "why": "stop loss"
   }
  ],
- "lastSignalEnd": 1797926400000,
+ "lastSignalEnd": 1798560000000,
  "log": [
+  {
+   "t": 1798571341443,
+   "m": "SELL breakout skipped: the bot ran too long after the 4-hour close.",
+   "k": ""
+  },
   {
    "t": 1798076337785,
    "m": "Trade closed at 3607.10 (stop loss): loss 33.64 USD.",
@@ -104,9 +109,9 @@
    "k": ""
   }
  ],
- "lastRun": 1798544415672,
+ "lastRun": 1798571341443,
  "lastError": null,
  "source": "Binance",
  "peak": 10000,
- "missedSignals": 2
+ "missedSignals": 3
 }

@@ -1,8 +1,8 @@
 {
- "updated": 1798544415672,
+ "updated": 1798571341443,
  "error": null,
  "source": "Binance",
- "price": 3576.45,
+ "price": 3529.74,
  "strategy": "4-hour breakout",
  "riskPercent": 1,
  "account": {
@@ -12,10 +12,10 @@
  },
  "position": null,
  "levels": {
-  "buyAbove": 3638.94,
-  "sellBelow": 3565,
-  "nextClose": 1798545600000,
-  "atr": 18.727626984743015
+  "buyAbove": 3628.05,
+  "sellBelow": 3542.71,
+  "nextClose": 1798574400000,
+  "atr": 21.330455942615195
  },
  "record": {
   "trades": 2,
@@ -54,7 +54,7 @@
   "losingStreak": 2,
   "livePF": 0,
   "testedPF": 1.24,
-  "missedSignals": 2
+  "missedSignals": 3
  },
  "week": {
   "trades": 1,
@@ -68,6 +68,11 @@
   }
  ],
  "log": [
+  {
+   "t": 1798571341443,
+   "m": "SELL breakout skipped: the bot ran too long after the 4-hour close.",
+   "k": ""
+  },
   {
    "t": 1798076337785,
    "m": "Trade closed at 3607.10 (stop loss): loss 33.64 USD.",
