@@ -1,8 +1,8 @@
 {
- "updated": 1798644265317,
+ "updated": 1798666328669,
  "error": null,
  "source": "Binance",
- "price": 3538.3,
+ "price": 3512.8,
  "strategy": "4-hour breakout",
  "riskPercent": 1,
  "account": {
@@ -13,9 +13,9 @@
  "position": null,
  "levels": {
   "buyAbove": 3621.49,
-  "sellBelow": 3515.63,
-  "nextClose": 1798646400000,
-  "atr": 22.092943175727807
+  "sellBelow": 3502.63,
+  "nextClose": 1798675200000,
+  "atr": 23.092807856987985
  },
  "record": {
   "trades": 2,
@@ -61,12 +61,7 @@
   "wins": 0,
   "net": -33.63999999999987
  },
- "news": [
-  {
-   "title": "FOMC Meeting Minutes",
-   "t": 1798657200000
-  }
- ],
+ "news": [],
  "log": [
   {
    "t": 1798571341443,
