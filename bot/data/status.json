@@ -1,8 +1,8 @@
 {
- "updated": 1798848710764,
+ "updated": 1798869707974,
  "error": null,
  "source": "Binance",
- "price": 3547.75,
+ "price": 3534.65,
  "strategy": "4-hour breakout",
  "riskPercent": 1,
  "account": {
